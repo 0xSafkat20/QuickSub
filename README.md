@@ -7,7 +7,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-API-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
-[![CI](https://github.com/0xSafkat20/QuickSub/actions/workflows/ci.yml/badge.svg)](https://github.com/0xSafkat20/QuickSub/actions/workflows/ci.yml)
+[![CI](https://github.com/0xSafkat20/QuickSub/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/0xSafkat20/QuickSub/actions/workflows/ci-cd.yml)
 
 🌐 **Live demo:** [quick-sub.vercel.app](https://quick-sub.vercel.app)
 
