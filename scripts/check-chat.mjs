@@ -69,21 +69,21 @@ try {
     document.querySelectorAll('[data-quick-reply]').length === 3 &&
     document.querySelector('[aria-label="Support chat suggestions"] button[aria-expanded]')?.getAttribute('aria-expanded') === 'false'
   );
-  await page.locator('[aria-label="Message QuickSub support"]').fill('I need study help');
+  await page.type('[aria-label="Message QuickSub support"]', 'I need study help');
   await page.locator('[aria-label="Send message"]').click();
   try { await page.waitForFunction(() => document.querySelector('[role="log"]').textContent.includes('main study goal')); } catch(error) { console.log('Chat state:',await page.evaluate(()=>({log:document.querySelector('[role="log"]')?.textContent,input:document.querySelector('[aria-label="Message QuickSub support"]')?.value,open:!!document.querySelector('[aria-label="Close chat"]')})),requests,errors);throw error; }
-  await page.locator('[aria-label="Message QuickSub support"]').fill('My budget is 500');
+  await page.type('[aria-label="Message QuickSub support"]', 'My budget is 500');
   await page.locator('[aria-label="Send message"]').click();
   await page.waitForSelector('[role="log"] a[href="/checkout?text=ChatGPT"]');
   assert.equal(requests[1].sessionId, '11111111-1111-4111-8111-111111111111');
   assert.equal(requests[0].message, 'I need study help');
   assert.equal('messages' in requests[1], false);
   status = 429;
-  await page.locator('[aria-label="Message QuickSub support"]').fill('More help');
+  await page.type('[aria-label="Message QuickSub support"]', 'More help');
   await page.locator('[aria-label="Send message"]').click();
   await page.waitForFunction(() => document.querySelector('[role="log"]').textContent.includes('wait a minute'));
   status = 503;
-  await page.locator('[aria-label="Message QuickSub support"]').fill('Try again');
+  await page.type('[aria-label="Message QuickSub support"]', 'Try again');
   await page.locator('[aria-label="Send message"]').click();
   await page.waitForFunction(() => document.querySelector('[role="log"]').textContent.includes('temporarily unavailable'));
   assert.equal(await page.$$eval('#products article', cards => cards.length), 21);
