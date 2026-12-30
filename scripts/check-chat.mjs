@@ -71,7 +71,7 @@ try {
   );
   await page.type('[aria-label="Message QuickSub support"]', 'I need study help');
   await page.locator('[aria-label="Send message"]').click();
-  try { await page.waitForFunction(() => document.querySelector('[role="log"]').textContent.includes('main study goal')); } catch(error) { console.log('Chat state:',await page.evaluate(()=>({log:document.querySelector('[role="log"]')?.textContent,input:document.querySelector('[aria-label="Message QuickSub support"]')?.value,open:!!document.querySelector('[aria-label="Close chat"]')})),requests,errors);throw error; }
+  try { try { await page.waitForFunction(() => document.querySelector('[role="log"]').textContent.includes('main study goal')); } catch (error) { console.error('CHAT DEBUG requests=' + JSON.stringify(requests)); console.error('CHAT DEBUG state=' + await page.evaluate(() => JSON.stringify({ log: document.querySelector('[role="log"]')?.textContent, input: document.querySelector('[aria-label="Message QuickSub support"]')?.value, sendDisabled: document.querySelector('[aria-label="Send message"]')?.disabled }))); console.error('CHAT DEBUG errors=' + JSON.stringify(errors)); throw error; } } catch(error) { console.log('Chat state:',await page.evaluate(()=>({log:document.querySelector('[role="log"]')?.textContent,input:document.querySelector('[aria-label="Message QuickSub support"]')?.value,open:!!document.querySelector('[aria-label="Close chat"]')})),requests,errors);throw error; }
   await page.type('[aria-label="Message QuickSub support"]', 'My budget is 500');
   await page.locator('[aria-label="Send message"]').click();
   await page.waitForSelector('[role="log"] a[href="/checkout?text=ChatGPT"]');
